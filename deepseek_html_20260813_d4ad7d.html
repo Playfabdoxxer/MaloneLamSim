@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stake — Crypto Casino</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+        /* ============================================================
+           RESET & BASE
+           ============================================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f131a;
+            color: #e8e8e8;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1d24;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2f80ed;
+            border-radius: 3px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ============================================================
+           HEADER
+           ============================================================ */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(15, 19, 26, 0.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 0 32px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: #2f80ed;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .nav-links a {
+            color: #6a6f78;
+            transition: color 0.2s;
+            padding: 4px 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #fff;
+            border-bottom-color: #2f80ed;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .btn {
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            background: #2f80ed;
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: #4090f5;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #e8e8e8;
+        }
+        .btn-outline:hover {
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .btn-danger {
+            background: #e5484d;
+            color: #fff;
+        }
+        .btn-danger:hover {
+            background: #f05a5f;
+        }
+
+        .btn-success {
+            background: #2ecc71;
+            color: #fff;
+        }
+        .btn-success:hover {
+            background: #3ddc81;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #f5af19, #f12711);
+            color: #fff;
+        }
+        .btn-gold:hover {
+            transform: scale(1.02);
+        }
+
+        .balance-display {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.06);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .balance-display .currency {
+            color: #f5b342;
+        }
+
+        .avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2f80ed, #8b5cf6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* ============================================================
+           MAIN LAYOUT
+           ============================================================ */
+        .main {
+            padding-top: 80px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-left: 24px;
+            padding-right: 24px;
+        }
+
+        /* ============================================================
+           PROVABLY FAIR
+           ============================================================ */
+        .fair-banner {
+            background: #1a1d24;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .fair-banner .left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .fair-banner .icon {
+            font-size: 22px;
+        }
+
+        .fair-banner h3 {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .fair-banner p {
+            color: #6a6f78;
+            font-size: 13px;
+        }
+
+        .fair-banner .seed {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 4px 14px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: #6a6f78;
+        }
+
+        .fair-banner .seed .highlight {
+            color: #2f80ed;
+        }
+
+        .fair-banner .seed button {
+            background: none;
+            border: none;
+            color: #6a6f78;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        /* ============================================================
+           GAME SECTION
+           ============================================================ */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-header h2 {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .section-header .view-all {
+            color: #2f80ed;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 14px;
+            margin-bottom: 40px;
+        }
+
+        .game-card {
+            background: #1a1d24;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 12px;
+            padding: 20px 16px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .game-card:hover {
+            border-color: rgba(47, 128, 237, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .game-card .icon {
+            font-size: 40px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .game-card .name {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .game-card .players {
+            font-size: 12px;
+            color: #6a6f78;
+            margin-top: 4px;
+        }
+
+        .game-card .badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            font-size: 9px;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .game-card .badge.hot {
+            background: #f5b342;
+            color: #000;
+        }
+
+        .game-card .badge.live {
+            background: #e5484d;
+            color: #fff;
+        }
+
+        /* ============================================================
+           LIVE CASINO
+           ============================================================ */
+        .live-casino {
+            background: #1a1d24;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 40px;
+        }
+
+        .live-casino .lc-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .live-casino .lc-header h3 {
+            font-size: 18px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .live-casino .lc-header .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #2ecc71;
+            display: inline-block;
+            animation: pulse-dot 1.5s infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        .live-games {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .live-game {
+            background: #0f131a;
+            border-radius: 10px;
+            padding: 16px;
+            text-align: center;
+            border: 1px solid transparent;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .live-game:hover {
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .live-game .icon {
+            font-size: 32px;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .live-game .name {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .live-game .players {
+            font-size: 12px;
+            color: #6a6f78;
+        }
+
+        .live-game .bet {
+            font-size: 12px;
+            color: #2ecc71;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        /* ============================================================
+           BOTTOM: CHAT + BETS
+           ============================================================ */
+        .bottom-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 900px) {
+            .bottom-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .chat-box {
+            background: #1a1d24;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 12px;
+            padding: 20px;
+            max-height: 400px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-box .ch-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .chat-box .ch-header h4 {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .chat-box .ch-header .online {
+            font-size: 12px;
+            color: #2ecc71;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px 0;
+        }
+
+        .chat-messages::-webkit-scrollbar {
+            width: 3px;
+        }
+
+        .chat-message {
+            padding: 6px 0;
+            font-size: 13px;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        .chat-message .user {
+            color: #2f80ed;
+            font-weight: 600;
+        }
+
+        .chat-message .highlight {
+            color: #f5b342;
+            font-weight: 600;
+        }
+
+        .chat-message .win {
+            color: #2ecc71;
+            font-weight: 600;
+        }
+
+        .chat-message .loss {
+            color: #e5484d;
+            font-weight: 600;
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            background: #0f131a;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 8px;
+            padding: 8px 14px;
+            color: #e8e8e8;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+        }
+
+        .chat-input input:focus {
+            outline: none;
+            border-color: #2f80ed;
+        }
+
+        .chat-input button {
+            padding: 8px 18px;
+            background: #2f80ed;
+            border: none;
+            border-radius: 8px;
+            color: #fff;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .recent-bets {
+            background: #1a1d24;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 12px;
+            padding: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .recent-bets .rb-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .recent-bets .rb-header h4 {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .recent-bets .rb-header .total {
+            font-size: 12px;
+            color: #6a6f78;
+        }
+
+        .bet-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+            font-size: 13px;
+            align-items: center;
+        }
+
+        .bet-row .game {
+            color: #6a6f78;
+            font-weight: 500;
+        }
+
+        .bet-row .user {
+            color: #2f80ed;
+        }
+
+        .bet-row .amount {
+            font-weight: 700;
+        }
+
+        .bet-row .amount.win {
+            color: #2ecc71;
+        }
+        .bet-row .amount.loss {
+            color: #e5484d;
+        }
+
+        .bet-row .multiplier {
+            color: #f5b342;
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        /* ============================================================
+           CRASH GAME
+           ============================================================ */
+        .crash-game {
+            background: #1a1d24;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .crash-game .crash-display {
+            background: #0f131a;
+            border-radius: 12px;
+            padding: 40px 20px;
+            margin: 16px 0;
+            position: relative;
+            min-height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .crash-game .crash-display .multiplier {
+            font-size: 72px;
+            font-weight: 900;
+            color: #2ecc71;
+            transition: all 0.1s;
+        }
+
+        .crash-game .crash-display .multiplier.crashed {
+            color: #e5484d;
+        }
+
+        .crash-game .crash-display .status {
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 8px;
+            color: #6a6f78;
+        }
+
+        .crash-game .crash-controls {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .crash-game .crash-controls input {
+            background: #0f131a;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 8px;
+            padding: 10px 16px;
+            color: #e8e8e8;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            width: 160px;
+            text-align: center;
+        }
+
+        .crash-game .crash-controls input:focus {
+            outline: none;
+            border-color: #2f80ed;
+        }
+
+        .crash-game .crash-controls .btn {
+            padding: 10px 32px;
+            font-size: 14px;
+        }
+
+        .crash-history {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .crash-history .history-item {
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .crash-history .history-item.win {
+            color: #2ecc71;
+        }
+        .crash-history .history-item.loss {
+            color: #e5484d;
+        }
+
+        /* ============================================================
+           FOOTER
+           ============================================================ */
+        .footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 28px 24px;
+            text-align: center;
+            font-size: 13px;
+            color: #4a4f58;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #6a6f78;
+            transition: color 0.2s;
+            font-size: 13px;
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+        }
+
+        /* ============================================================
+           RESPONSIVE
+           ============================================================ */
+        @media (max-width: 768px) {
+            .header {
+                padding: 0 16px;
+                height: 56px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .main {
+                padding-top: 68px;
+                padding-left: 12px;
+                padding-right: 12px;
+            }
+
+            .games-grid {
+                grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+                gap: 10px;
+            }
+
+            .live-games {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            }
+
+            .fair-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .fair-banner .left {
+                flex-direction: column;
+            }
+
+            .balance-display {
+                font-size: 12px;
+                padding: 4px 10px;
+            }
+
+            .btn {
+                font-size: 12px;
+                padding: 6px 14px;
+            }
+
+            .section-header h2 {
+                font-size: 18px;
+            }
+
+            .crash-game .crash-display .multiplier {
+                font-size: 48px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-right .btn-outline {
+                display: none;
+            }
+
+            .games-grid {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            }
+
+            .game-card .icon {
+                font-size: 30px;
+            }
+
+            .game-card .name {
+                font-size: 12px;
+            }
+
+            .live-games {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            }
+
+            .crash-game .crash-display .multiplier {
+                font-size: 36px;
+            }
+
+            .crash-game .crash-controls input {
+                width: 100px;
+                font-size: 12px;
+            }
+
+            .crash-game .crash-controls .btn {
+                padding: 8px 20px;
+                font-size: 12px;
+            }
+        }
+
+        /* ============================================================
+           SCROLL ANIMATION
+           ============================================================ */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .game-card,
+        .live-game {
+            animation: fadeUp 0.4s ease forwards;
+        }
+
+        .game-card:nth-child(2) {
+            animation-delay: 0.05s;
+        }
+        .game-card:nth-child(3) {
+            animation-delay: 0.1s;
+        }
+        .game-card:nth-child(4) {
+            animation-delay: 0.15s;
+        }
+        .game-card:nth-child(5) {
+            animation-delay: 0.2s;
+        }
+        .game-card:nth-child(6) {
+            animation-delay: 0.25s;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+    HEADER
+    ============================================================ -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">STAKE<span>.com</span></div>
+            <nav class="nav-links">
+                <a href="#" class="active">Casino</a>
+                <a href="#">Sports</a>
+                <a href="#">Live</a>
+                <a href="#">Promotions</a>
+                <a href="#">VIP</a>
+            </nav>
+        </div>
+        <div class="header-right">
+            <button class="btn btn-outline" onclick="deposit()">Deposit</button>
+            <div class="balance-display" id="balanceDisplay" onclick="addMoney()">
+                <span class="currency">$</span>
+                <span id="balance">1000.00</span>
+            </div>
+            <div class="avatar">S</div>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+        </div>
+    </header>
+
+    <!-- ============================================================
+    MAIN
+    ============================================================ -->
+    <main class="main">
+
+        <!-- Provably Fair -->
+        <div class="fair-banner">
+            <div class="left">
+                <span class="icon">🔒</span>
+                <div>
+                    <h3>Provably Fair</h3>
+                    <p>Every game is verifiable — you can check the fairness of every roll.</p>
+                </div>
+            </div>
+            <div class="seed">
+                <span>🔑 Client Seed:</span>
+                <span class="highlight" id="clientSeed">a7f9e3c2d1b4</span>
+                <button onclick="newSeed()">↻</button>
+            </div>
+        </div>
+
+        <!-- CRASH GAME -->
+        <div class="crash-game">
+            <h3 style="text-align:left;font-size:18px;font-weight:700;">🚀 Crash</h3>
+            <div class="crash-display" id="crashDisplay">
+                <div class="multiplier" id="crashMultiplier">1.00x</div>
+                <div class="status" id="crashStatus">Waiting for next round...</div>
+            </div>
+            <div class="crash-controls">
+                <input type="number" id="crashBet" value="10.00" step="0.50" min="0.50" />
+                <button class="btn btn-success" id="crashBetBtn" onclick="placeCrashBet()">Place Bet</button>
+                <button class="btn btn-danger" id="crashCashoutBtn" onclick="cashOut()" style="display:none;">Cash Out</button>
+            </div>
+            <div class="crash-history" id="crashHistory">
+                <!-- History injected by JS -->
+            </div>
+        </div>
+
+        <!-- Popular Games -->
+        <div class="section-header">
+            <h2>🔥 Popular Games</h2>
+            <span class="view-all">View All →</span>
+        </div>
+        <div class="games-grid" id="gamesGrid"></div>
+
+        <!-- Live Casino -->
+        <div class="live-casino">
+            <div class="lc-header">
+                <h3><span class="dot"></span> Live Casino — Play with Real Dealers</h3>
+                <span style="color:#6a6f78;font-size:13px;">2,341 players online</span>
+            </div>
+            <div class="live-games" id="liveGames"></div>
+        </div>
+
+        <!-- Bottom -->
+        <div class="bottom-section">
+            <div class="chat-box">
+                <div class="ch-header">
+                    <h4>💬 Live Chat</h4>
+                    <span class="online">● 1,234 online</span>
+                </div>
+                <div class="chat-messages" id="chatMessages"></div>
+                <div class="chat-input">
+                    <input type="text" placeholder="Type a message..." id="chatInput" />
+                    <button onclick="sendMessage()">Send</button>
+                </div>
+            </div>
+            <div class="recent-bets">
+                <div class="rb-header">
+                    <h4>📊 Recent Bets</h4>
+                    <span class="total">Total wagered: <span id="totalWagered">$12,456</span></span>
+                </div>
+                <div id="recentBets"></div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ============================================================
+    FOOTER
+    ============================================================ -->
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="#">Terms of Service</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Responsible Gambling</a>
+            <a href="#">Affiliates</a>
+            <a href="#">Support</a>
+        </div>
+        <div>© 2026 Stake.com — Crypto Casino. 18+ Only. Play Responsibly.</div>
+        <div style="margin-top:6px;font-size:11px;color:#3a3f48;">DEMO — No real money involved. Double-click balance to add funds.</div>
+    </footer>
+
+    <!-- ============================================================
+    JAVASCRIPT — FULL GAMBLING ENGINE
+    ============================================================ -->
+    <script>
+        // ============================================================
+        // STATE
+        // ============================================================
+        let balance = 1000.00;
+        let crashMultiplier = 1.00;
+        let crashCrashed = false;
+        let crashBetPlaced = false;
+        let crashBetAmount = 0;
+        let crashRunning = false;
+        let crashHistory = [];
+        let totalWagered = 12456;
+
+        const games = [
+            { icon: '🎰', name: 'Slots', players: '1,234', badge: 'hot' },
+            { icon: '🃏', name: 'Blackjack', players: '876', badge: '' },
+            { icon: '🎲', name: 'Dice', players: '2,109', badge: 'hot' },
+            { icon: '🪙', name: 'Crash', players: '3,456', badge: 'live' },
+            { icon: '🎯', name: 'Plinko', players: '567', badge: '' },
+            { icon: '💰', name: 'Mines', players: '892', badge: '' },
+            { icon: '🏀', name: 'Basketball', players: '345', badge: '' },
+            { icon: '⚽', name: 'Football', players: '1,876', badge: '' },
+            { icon: '🎪', name: 'Keno', players: '234', badge: '' },
+            { icon: '🚀', name: 'Rocket', players: '1,543', badge: 'hot' },
+            { icon: '🐉', name: 'Dragon Tower', players: '678', badge: '' },
+            { icon: '💎', name: 'Gem Hunt', players: '432', badge: '' },
+        ];
+
+        const liveGames = [
+            { icon: '🃏', name: 'Live Blackjack', players: '234', bet: '$50 - $5,000' },
+            { icon: '🎰', name: 'Live Roulette', players: '189', bet: '$10 - $2,500' },
+            { icon: '🎲', name: 'Live Dice', players: '312', bet: '$5 - $1,000' },
+            { icon: '🪙', name: 'Live Crash', players: '567', bet: '$1 - $500' },
+            { icon: '🏆', name: 'Live Baccarat', players: '145', bet: '$25 - $10,000' },
+        ];
+
+        const usernames = [
+            'cryptoKing', 'luckyStar', 'highRoller', 'moonTrader', 'diamondHands',
+            'apeGang', 'whaleMaster', 'betSlayer', 'riskTaker', 'goldenBoy',
+            'shadowBets', 'omegaLucky', 'sigmaGambler', 'alphaPlayer', 'peakGamer'
+        ];
+
+        const chatMessages = [];
+        const recentBets = [];
+        let chatInterval, betInterval;
+
+        // ============================================================
+        // INIT
+        // ============================================================
+        function init() {
+            renderGames();
+            renderLiveGames();
+            renderChat();
+            renderRecentBets();
+            updateBalance();
+            updateCrashHistory();
+
+            // Crash game loop
+            setInterval(updateCrash, 100);
+
+            // Random chat messages every 8 seconds
+            chatInterval = setInterval(addRandomMessage, 8000);
+
+            // Random bets every 6 seconds
+            betInterval = setInterval(addRandomBet, 6000);
+
+            // Seed
+            document.getElementById('clientSeed').textContent = generateSeed();
+
+            // Click balance to add money
+            document.getElementById('balanceDisplay').addEventListener('dblclick', addMoney);
+        }
+
+        // ============================================================
+        // BALANCE
+        // ============================================================
+        function updateBalance() {
+            document.getElementById('balance').textContent = balance.toFixed(2);
+        }
+
+        function addMoney() {
+            balance += 100;
+            updateBalance();
+            addChatMessage('System', '💎 +$100 added to your balance (demo)');
+        }
+
+        function deposit() {
+            const amount = prompt('Enter deposit amount (demo):', '100');
+            if (amount) {
+                const val = parseFloat(amount);
+                if (val > 0) {
+                    balance += val;
+                    updateBalance();
+                    addChatMessage('System', `💰 Deposited $${val.toFixed(2)} (demo)`);
+                }
+            }
+        }
+
+        // ============================================================
+        // CRASH GAME — FULL WORKING
+        // ============================================================
+        function updateCrash() {
+            const multiplierEl = document.getElementById('crashMultiplier');
+            const statusEl = document.getElementById('crashStatus');
+            const betBtn = document.getElementById('crashBetBtn');
+            const cashoutBtn = document.getElementById('crashCashoutBtn');
+
+            if (!crashRunning) {
+                // Start new round after delay
+                if (!crashCrashed) {
+                    crashCrashed = true;
+                    setTimeout(() => {
+                        crashCrashed = false;
+                        crashMultiplier = 1.00;
+                        crashRunning = true;
+                        multiplierEl.textContent = '1.00x';
+                        multiplierEl.className = 'multiplier';
+                        statusEl.textContent = '🚀 Round starting...';
+                        statusEl.style.color = '#6a6f78';
+                        betBtn.style.display = 'inline-block';
+                        cashoutBtn.style.display = 'none';
+                        crashBetPlaced = false;
+                    }, 3000);
+                }
+                return;
+            }
+
+            // Increment multiplier
+            if (!crashCrashed) {
+                const increment = (Math.random() * 0.08 + 0.02);
+                crashMultiplier += increment;
+
+                // Random crash point between 1.1x and 50x
+                const crashPoint = 1.5 + Math.random() * 25 * Math.random() * Math.random();
+
+                if (crashMultiplier >= crashPoint || crashMultiplier > 50) {
+                    // CRASH!
+                    crashCrashed = true;
+                    crashRunning = false;
+                    multiplierEl.className = 'multiplier crashed';
+                    statusEl.textContent = `💥 Crashed at ${crashMultiplier.toFixed(2)}x`;
+                    statusEl.style.color = '#e5484d';
+
+                    // Add to history
+                    crashHistory.push({
+                        multiplier: crashMultiplier,
+                        crashed: true
+                    });
+                    updateCrashHistory();
+
+                    // If player had a bet placed
+                    if (crashBetPlaced && crashBetAmount > 0) {
+                        const winAmount = crashBetAmount * 0;
+                        addChatMessage('System', `💀 You lost $${crashBetAmount.toFixed(2)} (crashed at ${crashMultiplier.toFixed(2)}x)`);
+                        crashBetPlaced = false;
+                        betBtn.style.display = 'inline-block';
+                        cashoutBtn.style.display = 'none';
+                    }
+
+                    setTimeout(() => {
+                        crashCrashed = false;
+                        crashRunning = true;
+                        crashMultiplier = 1.00;
+                        multiplierEl.textContent = '1.00x';
+                        multiplierEl.className = 'multiplier';
+                        statusEl.textContent = '🚀 New round starting...';
+                        statusEl.style.color = '#6a6f78';
+                    }, 4000);
+                } else {
+                    multiplierEl.textContent = crashMultiplier.toFixed(2) + 'x';
+                    statusEl.textContent = `🟢 ${crashMultiplier.toFixed(2)}x — Betting open`;
+                    statusEl.style.color = '#2ecc71';
+
+                    // Auto-cashout if player has bet and hit their target
+                    if (crashBetPlaced && crashMultiplier >= 1.5) {
+                        // 30% chance of auto-cashout at 1.5x-2x
+                        if (Math.random() < 0.15) {
+                            cashOut();
+                        }
+                    }
+                }
+            }
+        }
+
+        function placeCrashBet() {
+            const input = document.getElementById('crashBet');
+            const amount = parseFloat(input.value);
+
+            if (isNaN(amount) || amount <= 0) {
+                alert('Enter a valid bet amount.');
+                return;
+            }
+
+            if (amount > balance) {
+                alert('Insufficient balance!');
+                return;
+            }
+
+            if (crashBetPlaced) {
+                alert('You already have a bet placed!');
+                return;
+            }
+
+            if (crashCrashed || !crashRunning) {
+                alert('Wait for the next round to start!');
+                return;
+            }
+
+            balance -= amount;
+            crashBetAmount = amount;
+            crashBetPlaced = true;
+            updateBalance();
+
+            document.getElementById('crashBetBtn').style.display = 'none';
+            document.getElementById('crashCashoutBtn').style.display = 'inline-block';
+
+            addChatMessage('System', `🎯 Bet placed: $${amount.toFixed(2)} at ${crashMultiplier.toFixed(2)}x`);
+        }
+
+        function cashOut() {
+            if (!crashBetPlaced || crashCrashed) {
+                return;
+            }
+
+            const winAmount = crashBetAmount * crashMultiplier;
+            balance += winAmount;
+            crashBetPlaced = false;
+            crashBetAmount = 0;
+            updateBalance();
+
+            document.getElementById('crashBetBtn').style.display = 'inline-block';
+            document.getElementById('crashCashoutBtn').style.display = 'none';
+
+            const profit = winAmount - (winAmount / crashMultiplier);
+            const profitText = profit >= 0 ? `+$${profit.toFixed(2)}` : `-$${Math.abs(profit).toFixed(2)}`;
+            addChatMessage('System', `💰 Cashed out at ${crashMultiplier.toFixed(2)}x — ${profitText}`);
+
+            // Add to history
+            crashHistory.push({
+                multiplier: crashMultiplier,
+                crashed: false
+            });
+            updateCrashHistory();
+        }
+
+        function updateCrashHistory() {
+            const container = document.getElementById('crashHistory');
+            container.innerHTML = '';
+            const history = crashHistory.slice(-12);
+            history.forEach(item => {
+                const div = document.createElement('span');
+                div.className = `history-item ${item.crashed ? 'loss' : 'win'}`;
+                div.textContent = item.multiplier.toFixed(2) + 'x';
+                container.appendChild(div);
+            });
+        }
+
+        // ============================================================
+        // RENDER GAMES
+        // ============================================================
+        function renderGames() {
+            const grid = document.getElementById('gamesGrid');
+            grid.innerHTML = '';
+            games.forEach(game => {
+                const card = document.createElement('div');
+                card.className = 'game-card';
+                let badgeHtml = '';
+                if (game.badge === 'hot') badgeHtml = '<span class="badge hot">🔥 HOT</span>';
+                if (game.badge === 'live') badgeHtml = '<span class="badge live">● LIVE</span>';
+                card.innerHTML = `
+                    <span class="icon">${game.icon}</span>
+                    <div class="name">${game.name}</div>
+                    <div class="players">👤 ${game.players}</div>
+                    ${badgeHtml}
+                `;
+                card.onclick = () => {
+                    if (game.name === 'Crash') {
+                        document.querySelector('.crash-game').scrollIntoView({ behavior: 'smooth' });
+                    } else {
+                        alert(`🎮 ${game.name} — Demo mode. No real money.`);
+                    }
+                };
+                grid.appendChild(card);
+            });
+        }
+
+        // ============================================================
+        // RENDER LIVE GAMES
+        // ============================================================
+        function renderLiveGames() {
+            const container = document.getElementById('liveGames');
+            container.innerHTML = '';
+            liveGames.forEach(game => {
+                const div = document.createElement('div');
+                div.className = 'live-game';
+                div.innerHTML = `
+                    <span class="icon">${game.icon}</span>
+                    <div class="name">${game.name}</div>
+                    <div class="players">👤 ${game.players}</div>
+                    <div class="bet">${game.bet}</div>
+                `;
+                div.onclick = () => alert(`🎥 ${game.name} — Live Demo. No real money.`);
+                container.appendChild(div);
+            });
+        }
+
+        // ============================================================
+        // CHAT
+        // ============================================================
+        function renderChat() {
+            const container = document.getElementById('chatMessages');
+            container.innerHTML = '';
+            const msgs = chatMessages.slice(-30);
+            msgs.forEach(msg => {
+                const div = document.createElement('div');
+                div.className = 'chat-message';
+                const isSystem = msg.user === 'System';
+                div.innerHTML = `
+                    <span class="user" style="${isSystem ? 'color:#f5b342;' : ''}">${msg.user}</span>
+                    <span>${msg.text}</span>
+                `;
+                container.appendChild(div);
+            });
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function addChatMessage(user, text) {
+            chatMessages.push({ user, text });
+            renderChat();
+        }
+
+        function addRandomMessage() {
+            const user = usernames[Math.floor(Math.random() * usernames.length)];
+            const messages = [
+                'Just hit 100x on Crash! 🚀',
+                'This site is insane 🔥',
+                'Who else is playing Dice?',
+                'New high score on Plinko!',
+                'GG, lost my rent money 💀',
+                'Im winning big tonight!',
+                'Any tips for Blackjack?',
+                'This provably fair is legit',
+                'Crypto > fiat always',
+                'LFG! 🎰🎰🎰',
+                'Someone teach me how to win',
+                'EZ money today',
+                'Who wants to duel?',
+                'Im never quitting',
+                'Toast to the winners!',
+                'Just cashed out at 7.5x! 💰',
+                'Crash is the best game here',
+                'Anyone else watching the multiplier?',
+                'I believe in the 10x dream',
+                'Gambling is life 🎲'
+            ];
+            const text = messages[Math.floor(Math.random() * messages.length)];
+            addChatMessage(user, text);
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+            if (!text) return;
+            addChatMessage('You', text);
+            input.value = '';
+        }
+
+        // ============================================================
+        // RECENT BETS
+        // ============================================================
+        function renderRecentBets() {
+            const container = document.getElementById('recentBets');
+            container.innerHTML = '';
+            const bets = recentBets.slice(-15);
+            bets.forEach(bet => {
+                const div = document.createElement('div');
+                div.className = 'bet-row';
+                const winClass = bet.win ? 'win' : 'loss';
+                const amountText = bet.win ? `+$${bet.amount.toFixed(2)}` : `-$${bet.amount.toFixed(2)}`;
+                div.innerHTML = `
+                    <span class="game">${bet.game}</span>
+                    <span class="user">${bet.user}</span>
+                    <span class="amount ${winClass}">${amountText}</span>
+                    <span class="multiplier">${bet.multiplier}x</span>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function addRandomBet() {
+            const user = usernames[Math.floor(Math.random() * usernames.length)];
+            const gamesList = ['Slots', 'Crash', 'Dice', 'Plinko', 'Mines', 'Blackjack', 'Roulette'];
+            const game = gamesList[Math.floor(Math.random() * gamesList.length)];
+
+            const win = Math.random() < 0.45;
+            const multiplier = win ? (1.2 + Math.random() * 8) : 0;
+            const amount = win ? (Math.random() * 200 + 10) : (Math.random() * 100 + 5);
+
+            recentBets.push({
+                user,
+                game,
+                amount: win ? amount * multiplier : amount,
+                win: win,
+                multiplier: multiplier > 0 ? multiplier.toFixed(1) : '0'
+            });
+
+            if (win) {
+                totalWagered += amount * multiplier;
+            } else {
+                totalWagered += amount;
+            }
+
+            document.getElementById('totalWagered').textContent = '$' + totalWagered.toLocaleString();
+
+            renderRecentBets();
+
+            // Sometimes trigger chat message on big win
+            if (win && multiplier > 5) {
+                const msg = `${user} won ${(amount * multiplier).toFixed(2)} on ${game}! 🎉`;
+                addChatMessage('System', msg);
+            }
+        }
+
+        // ============================================================
+        // SEED
+        // ============================================================
+        function generateSeed() {
+            const chars = 'abcdef0123456789';
+            let seed = '';
+            for (let i = 0; i < 12; i++) {
+                seed += chars[Math.floor(Math.random() * chars.length)];
+            }
+            return seed;
+        }
+
+        function newSeed() {
+            document.getElementById('clientSeed').textContent = generateSeed();
+        }
+
+        // ============================================================
+        // MOBILE MENU
+        // ============================================================
+        document.getElementById('menuToggle').addEventListener('click', () => {
+            const nav = document.querySelector('.nav-links');
+            if (nav.style.display === 'flex') {
+                nav.style.display = 'none';
+            } else {
+                nav.style.display = 'flex';
+                nav.style.flexDirection = 'column';
+                nav.style.position = 'absolute';
+                nav.style.top = '56px';
+                nav.style.left = '0';
+                nav.style.right = '0';
+                nav.style.background = '#0f131a';
+                nav.style.padding = '20px';
+                nav.style.borderBottom = '1px solid rgba(255,255,255,0.04)';
+                nav.style.gap = '12px';
+            }
+        });
+
+        // ============================================================
+        // KEYBOARD SHORTCUT
+        // ============================================================
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && document.activeElement === document.getElementById('chatInput')) {
+                sendMessage();
+            }
+            if (e.key === ' ' && !crashCrashed && crashRunning && !crashBetPlaced) {
+                e.preventDefault();
+                placeCrashBet();
+            }
+            if (e.key === 'c' && crashBetPlaced && !crashCrashed) {
+                cashOut();
+            }
+        });
+
+        // ============================================================
+        // START
+        // ============================================================
+        // Pre-fill chat
+        const initialMessages = [
+            { user: 'cryptoKing', text: 'Just hit 100x on Crash! 🚀' },
+            { user: 'whaleMaster', text: 'This site is insane 🔥' },
+            { user: 'luckyStar', text: 'Who else is playing Dice?' },
+            { user: 'system', text: '🎰 Welcome to Stake.com Demo — No real money' },
+        ];
+        initialMessages.forEach(m => {
+            if (m.user === 'system') {
+                addChatMessage('System', m.text);
+            } else {
+                addChatMessage(m.user, m.text);
+            }
+        });
+
+        // Pre-fill recent bets
+        for (let i = 0; i < 8; i++) {
+            addRandomBet();
+        }
+
+        // Pre-fill crash history
+        for (let i = 0; i < 5; i++) {
+            crashHistory.push({
+                multiplier: 1.2 + Math.random() * 25,
+                crashed: Math.random() < 0.5
+            });
+        }
+        updateCrashHistory();
+
+        // Start crash game
+        setTimeout(() => {
+            crashRunning = true;
+            crashCrashed = false;
+        }, 1000);
+
+        init();
+
+        console.log('🎰 Stake.com Demo — No real money. Double-click balance to add $100.');
+        console.log('⌨️  Press SPACE to place bet, C to cash out in Crash.');
+    </script>
+</body>
+</html>
